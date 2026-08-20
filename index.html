@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Message for Chellee ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="stars"></div>
+  
+  <div class="container">
+    <div class="lock-card">
+      <div class="lock-wrapper" id="lockWrapper">
+        <div class="shackle"></div>
+        <div class="lock-body">
+          <div class="heart">❤️</div>
+          <div class="lock-text">Chellee</div>
+        </div>
+      </div>
+
+      <h1 class="title">You'll Never Face It Alone</h1>
+      <p class="subtitle">Click the lock or the button below to unlock your message.</p>
+
+      <button id="unlockBtn" class="btn">Unlock Love Lock 🔑</button>
+
+      <!-- Letter Container -->
+      <div id="letterContainer" class="letter-container hidden">
+        <div class="letter-content">
+          <h2>Hello Chellee!</h2>
+          <p>Kamusta ka?</p>
+          <p>I can observe that you're going through something right now that is chaotic and overwhelming—for example sa school mo, sa work, sa personal problems mo, but no matter what happens just remember na we are always here for you ha? You can always rant sakin. Hindi ko man mafix yung problema mo, I hope you know na hindi mo kailangan harapin magisa yang mga yan, kasi lagi kaming nandito para suportahan at alalayan ka tuwing mahirap intindihin ang mundo.</p>
+          <p>Kahit na may mga bagay na hindi inaasahan, continue to choose happiness.</p>
+          <p class="highlight">If everything around you feels dark and uncertain, always look again because you might be the light and the certainty you've been looking for.</p>
+          <p>I know na you are brave, you are strong, you will fight. You are really capable labanan yang mga problems na kaharapin mo, I know you have your silent fights kaya I hope sa bawat silent fights—and honestly that's the strongest way of fighting your challenges kaya bilib na bilib ako sayo! Kahit may mga pinagdadaanan ka nagagawa mo pa ring tumawa at sineset aside mo ang mga iyon.</p>
+          <p>You will always have my back, you'll always have a special place in my heart, a shoulder you can lean and cry on, someone you can run to, and someone na you can talk to about sa mga nangyari sa araw mo.</p>
+          <p class="bold-text">Meron kang ako, meron kang kami.</p>
+          <p>Whatever life gives you, you'll never have to face it alone, sometime you can let it all out, I'll always be one call away to listen.</p>
+          <p>You deserve the biggest hug I can give for surviving the battles you fought.</p>
+          <p>Sumbong mo lang yan samin, nandito kami para resbakan ka sa mga ganyang bagay!</p>
+          <p>Keep going Chelle! I hope na you will never lose the joy, kindness, and light that shine upon you. I love you.</p>
+          <p class="signature">LOVELOTS💗</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const unlockBtn = document.getElementById('unlockBtn');
+    const lockWrapper = document.getElementById('lockWrapper');
+    const letterContainer = document.getElementById('letterContainer');
+
+    function unlock() {
+      lockWrapper.classList.add('unlocked');
+      unlockBtn.style.display = 'none';
+      
+      setTimeout(() => {
+        letterContainer.classList.remove('hidden');
+        letterContainer.classList.add('show');
+        letterContainer.scrollIntoView({ behavior: 'smooth' });
+      }, 600);
+    }
+
+    unlockBtn.addEventListener('click', unlock);
+    lockWrapper.addEventListener('click', unlock);
+  </script>
+</body>
+</html>
