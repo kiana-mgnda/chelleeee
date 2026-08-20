@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+}
+
+.lock-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 30px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(214, 51, 132, 0.15);
+  width: 100%;
+  text-align: center;
+  position: relative;
+  backdrop-filter: blur(5px);
+}
+
+.title {
+  color: #d63384;
+  font-size: 1.6rem;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+/* --- Lock Mechanism --- */
+.lock-wrapper {
+  position: relative;
+  width: 120px;
+  height: 150px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.lock-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.shackle {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  border: 12px solid #e6b800;
+  border-bottom: none;
+  border-radius: 40px 40px 0 0;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-origin: bottom right;
+}
+
+.lock-body {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  height: 95px;
+  background: linear-gradient(145deg, #ffd700, #daa520);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 1.8rem;
+}
+
+.lock-text {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  margin-top: 2px;
+}
+
+/* Unlocked State */
+.lock-wrapper.unlocked .shackle {
+  transform: translateY(-25px) rotate(-20deg);
+}
+
+/* --- Button --- */
+.btn {
+  background: linear-gradient(45deg, #d63384, #ff6b81);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(214, 51, 132, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+}
+
+/* --- Letter Display --- */
+.letter-container {
+  margin-top: 30px;
+  text-align: left;
+  background: #fff9fa;
+  border: 1px solid #ffe3ec;
+  border-radius: 16px;
+  padding: 25px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.letter-container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden {
+  display: none;
+}
+
+.letter-content h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #d63384;
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.letter-content p {
+  color: #4a4a4a;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.letter-content .highlight {
+  background: #ffe3ec;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border-left: 4px solid #d63384;
+  font-style: italic;
+  font-weight: 500;
+  color: #b8236b;
+}
+
+.letter-content .bold-text {
+  font-weight: 600;
+  color: #d63384;
+  font-size: 1.05rem;
+}
+
+.letter-content .signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: #d63384;
+  text-align: right;
+  margin-top: 20px;
+}
